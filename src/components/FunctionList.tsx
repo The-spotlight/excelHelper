@@ -1,4 +1,6 @@
 import { ExcelFunction } from '../types';
+import { useFavorites } from '../hooks/useFavorites';
+import { Heart } from 'lucide-react';
 import './FunctionList.css';
 
 interface FunctionListProps {
@@ -8,6 +10,13 @@ interface FunctionListProps {
 }
 
 export default function FunctionList({ functions, selectedFunction, onSelectFunction }: FunctionListProps) {
+  const { toggleFavorite, isFavorited } = useFavorites();
+
+  const handleFavoriteClick = (e: React.MouseEvent, func: ExcelFunction) => {
+    e.stopPropagation(); // 阻止事件冒泡，避免触发函数选择
+    toggleFavorite(func.id);
+  };
+
   return (
     <div className="function-list">
       <div className="function-list-header">
@@ -29,7 +38,16 @@ export default function FunctionList({ functions, selectedFunction, onSelectFunc
             >
               <div className="function-item-header">
                 <h3 className="function-name">{func.name}</h3>
-                <span className="function-category">{func.category}</span>
+                <div className="function-item-actions">
+                  <span className="function-category">{func.category}</span>
+                  <button
+                    className={`favorite-btn ${isFavorited(func.id) ? 'active' : ''}`}
+                    onClick={(e) => handleFavoriteClick(e, func)}
+                    title={isFavorited(func.id) ? '取消收藏' : '添加收藏'}
+                  >
+                    <Heart size={16} fill={isFavorited(func.id) ? 'currentColor' : 'none'} />
+                  </button>
+                </div>
               </div>
               <p className="function-description">{func.description}</p>
               <div className="function-meta">

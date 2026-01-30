@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { Search, Heart } from 'lucide-react';
 import { categories } from '../data/functions';
 import './Header.css';
 
@@ -7,9 +7,10 @@ interface HeaderProps {
   onSearchChange: (query: string) => void;
   selectedCategory: string;
   onCategoryChange: (category: string) => void;
+  onShowFavorites: () => void;
 }
 
-export default function Header({ searchQuery, onSearchChange, selectedCategory, onCategoryChange }: HeaderProps) {
+export default function Header({ searchQuery, onSearchChange, selectedCategory, onCategoryChange, onShowFavorites }: HeaderProps) {
   return (
     <header className="header">
       <div className="header-content">
@@ -17,6 +18,10 @@ export default function Header({ searchQuery, onSearchChange, selectedCategory, 
           <h1>📊 Excel函数学习助手</h1>
           <p>轻松学会Excel函数，从小白到高手</p>
         </div>
+        <button className="favorites-btn" onClick={onShowFavorites} title="查看收藏">
+          <Heart size={20} />
+          <span>收藏</span>
+        </button>
         <div className="header-search">
           <div className="search-box">
             <Search size={20} />
