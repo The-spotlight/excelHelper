@@ -5,9 +5,10 @@ interface FunctionListProps {
   functions: ExcelFunction[];
   selectedFunction: ExcelFunction | null;
   onSelectFunction: (func: ExcelFunction) => void;
+  onToggleFavorite: (functionId: string) => void;
 }
 
-export default function FunctionList({ functions, selectedFunction, onSelectFunction }: FunctionListProps) {
+export default function FunctionList({ functions, selectedFunction, onSelectFunction, onToggleFavorite }: FunctionListProps) {
   return (
     <div className="function-list">
       <div className="function-list-header">
@@ -29,7 +30,19 @@ export default function FunctionList({ functions, selectedFunction, onSelectFunc
             >
               <div className="function-item-header">
                 <h3 className="function-name">{func.name}</h3>
-                <span className="function-category">{func.category}</span>
+                <div className="function-header-actions">
+                  <span className="function-category">{func.category}</span>
+                  <button
+                    className={`favorite-btn ${func.isFavorite ? 'favorited' : ''}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleFavorite(func.id);
+                    }}
+                    title={func.isFavorite ? '取消收藏' : '添加收藏'}
+                  >
+                    {func.isFavorite ? '★' : '☆'}
+                  </button>
+                </div>
               </div>
               <p className="function-description">{func.description}</p>
               <div className="function-meta">

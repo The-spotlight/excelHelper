@@ -7,6 +7,7 @@ export interface ExcelFunction {
   parameters: Parameter[];
   examples: Example[];
   tips?: string[];
+  isFavorite?: boolean;
 }
 
 export interface Parameter {

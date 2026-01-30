@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { Search, Star } from 'lucide-react';
 import { categories } from '../data/functions';
 import './Header.css';
 
@@ -7,9 +7,18 @@ interface HeaderProps {
   onSearchChange: (query: string) => void;
   selectedCategory: string;
   onCategoryChange: (category: string) => void;
+  onToggleFavorites: () => void;
+  favoriteCount: number;
 }
 
-export default function Header({ searchQuery, onSearchChange, selectedCategory, onCategoryChange }: HeaderProps) {
+export default function Header({ 
+  searchQuery, 
+  onSearchChange, 
+  selectedCategory, 
+  onCategoryChange, 
+  onToggleFavorites, 
+  favoriteCount 
+}: HeaderProps) {
   return (
     <header className="header">
       <div className="header-content">
@@ -17,17 +26,27 @@ export default function Header({ searchQuery, onSearchChange, selectedCategory, 
           <h1>📊 Excel函数学习助手</h1>
           <p>轻松学会Excel函数，从小白到高手</p>
         </div>
-        <div className="header-search">
-          <div className="search-box">
-            <Search size={20} />
-            <input
-              type="text"
-              placeholder="搜索函数名称或描述..."
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="search-input"
-            />
+        <div className="header-actions">
+          <div className="header-search">
+            <div className="search-box">
+              <Search size={20} />
+              <input
+                type="text"
+                placeholder="搜索函数名称或描述..."
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                className="search-input"
+              />
+            </div>
           </div>
+          <button
+            className="favorite-entry-btn"
+            onClick={onToggleFavorites}
+            title="查看收藏的函数"
+          >
+            <Star size={20} />
+            <span className="favorite-count">{favoriteCount}</span>
+          </button>
         </div>
         <div className="category-filters">
           {categories.map(cat => (

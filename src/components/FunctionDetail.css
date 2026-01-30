@@ -51,6 +51,36 @@
   font-size: 14px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.favorite-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.favorite-btn:hover {
+  background: var(--border);
+  color: #f59e0b;
+}
+
+.favorite-btn.favorited {
+  color: #f59e0b;
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+
 .close-btn {
   background: var(--bg);
   border: 1px solid var(--border);
