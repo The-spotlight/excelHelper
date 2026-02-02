@@ -1,4 +1,4 @@
-import { Search, Star } from 'lucide-react';
+import { Search, Heart } from 'lucide-react';
 import { categories } from '../data/functions';
 import './Header.css';
 
@@ -44,7 +44,7 @@ export default function Header({
             onClick={onToggleFavorites}
             title="查看收藏的函数"
           >
-            <Star size={20} />
+            <Heart size={20} />
             <span className="favorite-count">{favoriteCount}</span>
           </button>
         </div>

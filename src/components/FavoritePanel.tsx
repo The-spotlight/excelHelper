@@ -1,19 +1,21 @@
 import { ExcelFunction } from '../types';
+import { useFavorites } from '../hooks/useFavorites';
+import { Heart } from 'lucide-react';
 import './FavoritePanel.css';
 
 interface FavoritePanelProps {
   functions: ExcelFunction[];
   onClose: () => void;
   onSelectFunction: (func: ExcelFunction) => void;
-  onToggleFavorite: (functionId: string) => void;
 }
 
 export default function FavoritePanel({ 
   functions, 
   onClose, 
-  onSelectFunction, 
-  onToggleFavorite 
+  onSelectFunction 
 }: FavoritePanelProps) {
+  const { toggleFavorite } = useFavorites();
+
   return (
     <div className="favorite-panel-overlay" onClick={onClose}>
       <div className="favorite-panel" onClick={(e) => e.stopPropagation()}>
@@ -45,11 +47,11 @@ export default function FavoritePanel({
                     className="favorite-btn favorited"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onToggleFavorite(func.id);
+                      toggleFavorite(func.id);
                     }}
                     title="取消收藏"
                   >
-                    ★
+                    <Heart size={16} fill="currentColor" />
                   </button>
                 </div>
               ))}

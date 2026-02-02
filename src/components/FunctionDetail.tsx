@@ -1,17 +1,18 @@
-import { X, Copy, Check, Star } from 'lucide-react';
+import { X, Copy, Check, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { ExcelFunction } from '../types';
+import { useFavorites } from '../hooks/useFavorites';
 import InteractiveDemo from './InteractiveDemo';
 import './FunctionDetail.css';
 
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
-  onToggleFavorite: (functionId: string) => void;
 }
 
-export default function FunctionDetail({ function: func, onClose, onToggleFavorite }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const { toggleFavorite, isFavorited } = useFavorites();
 
   if (!func) {
     return (
@@ -39,11 +40,11 @@ export default function FunctionDetail({ function: func, onClose, onToggleFavori
         </div>
         <div className="header-actions">
           <button
-            className={`favorite-btn ${func.isFavorite ? 'favorited' : ''}`}
-            onClick={() => onToggleFavorite(func.id)}
-            title={func.isFavorite ? '取消收藏' : '添加收藏'}
+            className={`favorite-btn ${isFavorited(func.id) ? 'favorited' : ''}`}
+            onClick={() => toggleFavorite(func.id)}
+            title={isFavorited(func.id) ? '取消收藏' : '添加收藏'}
           >
-            <Star size={20} />
+            <Heart size={20} fill={isFavorited(func.id) ? 'currentColor' : 'none'} />
           </button>
           <button className="close-btn" onClick={onClose}>
             <X size={20} />
