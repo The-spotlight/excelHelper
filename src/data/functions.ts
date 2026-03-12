@@ -328,6 +328,7 @@ export const excelFunctions: ExcelFunction[] = [
 
 export const categories = [
   { id: 'all', name: '全部', icon: '📚', color: '#6366f1' },
+  { id: 'favorites', name: '我的收藏', icon: '⭐', color: '#fbbf24' },
   { id: '数学与三角函数', name: '数学与三角函数', icon: '🔢', color: '#3b82f6' },
   { id: '统计函数', name: '统计函数', icon: '📊', color: '#10b981' },
   { id: '逻辑函数', name: '逻辑函数', icon: '🔀', color: '#f59e0b' },
