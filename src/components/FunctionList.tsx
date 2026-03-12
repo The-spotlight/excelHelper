@@ -1,13 +1,21 @@
 import { ExcelFunction } from '../types';
+import { Star } from 'lucide-react';
 import './FunctionList.css';
 
 interface FunctionListProps {
   functions: ExcelFunction[];
   selectedFunction: ExcelFunction | null;
   onSelectFunction: (func: ExcelFunction) => void;
+  favorites: string[];
+  onToggleFavorite: (functionId: string) => void;
 }
 
-export default function FunctionList({ functions, selectedFunction, onSelectFunction }: FunctionListProps) {
+export default function FunctionList({ functions, selectedFunction, onSelectFunction, favorites, onToggleFavorite }: FunctionListProps) {
+  const handleFavoriteClick = (e: React.MouseEvent, functionId: string) => {
+    e.stopPropagation();
+    onToggleFavorite(functionId);
+  };
+
   return (
     <div className="function-list">
       <div className="function-list-header">
@@ -29,7 +37,16 @@ export default function FunctionList({ functions, selectedFunction, onSelectFunc
             >
               <div className="function-item-header">
                 <h3 className="function-name">{func.name}</h3>
-                <span className="function-category">{func.category}</span>
+                <div className="function-item-actions">
+                  <span className="function-category">{func.category}</span>
+                  <button 
+                    className={`favorite-btn ${favorites.includes(func.id) ? 'favorited' : ''}`}
+                    onClick={(e) => handleFavoriteClick(e, func.id)}
+                    aria-label={favorites.includes(func.id) ? '取消收藏' : '收藏'}
+                  >
+                    <Star size={18} fill={favorites.includes(func.id) ? 'currentColor' : 'none'} />
+                  </button>
+                </div>
               </div>
               <p className="function-description">{func.description}</p>
               <div className="function-meta">
