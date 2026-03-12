@@ -65,6 +65,12 @@
   margin-bottom: 8px;
 }
 
+.function-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .function-name {
   font-size: 18px;
   font-weight: 600;
@@ -77,6 +83,29 @@
   background: var(--bg);
   padding: 2px 8px;
   border-radius: 4px;
+}
+
+.favorite-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--text-light);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-btn:hover {
+  background: var(--bg);
+  color: #f59e0b;
+  transform: scale(1.1);
+}
+
+.favorite-btn.favorited {
+  color: #f59e0b;
 }
 
 .function-description {

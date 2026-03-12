@@ -7,9 +7,15 @@ interface HeaderProps {
   onSearchChange: (query: string) => void;
   selectedCategory: string;
   onCategoryChange: (category: string) => void;
+  favoritesCount: number;
 }
 
-export default function Header({ searchQuery, onSearchChange, selectedCategory, onCategoryChange }: HeaderProps) {
+export default function Header({ searchQuery, onSearchChange, selectedCategory, onCategoryChange, favoritesCount }: HeaderProps) {
+  const allCategories = [
+    ...categories,
+    { id: 'favorites', name: '我的收藏', icon: '⭐', color: '#f59e0b' }
+  ];
+
   return (
     <header className="header">
       <div className="header-content">
@@ -30,7 +36,7 @@ export default function Header({ searchQuery, onSearchChange, selectedCategory, 
           </div>
         </div>
         <div className="category-filters">
-          {categories.map(cat => (
+          {allCategories.map(cat => (
             <button
               key={cat.id}
               className={`category-btn ${selectedCategory === cat.id ? 'active' : ''}`}
@@ -39,6 +45,9 @@ export default function Header({ searchQuery, onSearchChange, selectedCategory, 
             >
               <span>{cat.icon}</span>
               <span>{cat.name}</span>
+              {cat.id === 'favorites' && favoritesCount > 0 && (
+                <span className="favorite-count">{favoritesCount}</span>
+              )}
             </button>
           ))}
         </div>
