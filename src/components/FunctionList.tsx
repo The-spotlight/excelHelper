@@ -1,3 +1,4 @@
+import { Star } from 'lucide-react';
 import { ExcelFunction } from '../types';
 import './FunctionList.css';
 
@@ -5,9 +6,22 @@ interface FunctionListProps {
   functions: ExcelFunction[];
   selectedFunction: ExcelFunction | null;
   onSelectFunction: (func: ExcelFunction) => void;
+  onToggleFavorite: (functionId: string) => void;
+  isFavorite: (functionId: string) => boolean;
 }
 
-export default function FunctionList({ functions, selectedFunction, onSelectFunction }: FunctionListProps) {
+export default function FunctionList({ 
+  functions, 
+  selectedFunction, 
+  onSelectFunction,
+  onToggleFavorite,
+  isFavorite 
+}: FunctionListProps) {
+  const handleFavoriteClick = (e: React.MouseEvent, functionId: string) => {
+    e.stopPropagation();
+    onToggleFavorite(functionId);
+  };
+
   return (
     <div className="function-list">
       <div className="function-list-header">
@@ -29,7 +43,16 @@ export default function FunctionList({ functions, selectedFunction, onSelectFunc
             >
               <div className="function-item-header">
                 <h3 className="function-name">{func.name}</h3>
-                <span className="function-category">{func.category}</span>
+                <div className="function-item-actions">
+                  <span className="function-category">{func.category}</span>
+                  <button 
+                    className={`favorite-btn ${isFavorite(func.id) ? 'active' : ''}`}
+                    onClick={(e) => handleFavoriteClick(e, func.id)}
+                    title={isFavorite(func.id) ? '取消收藏' : '添加收藏'}
+                  >
+                    <Star size={18} fill={isFavorite(func.id) ? 'currentColor' : 'none'} />
+                  </button>
+                </div>
               </div>
               <p className="function-description">{func.description}</p>
               <div className="function-meta">

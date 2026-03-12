@@ -71,12 +71,45 @@
   color: var(--primary);
 }
 
+.function-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .function-category {
   font-size: 12px;
   color: var(--text-light);
   background: var(--bg);
   padding: 2px 8px;
   border-radius: 4px;
+}
+
+.favorite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #d1d5db;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.favorite-btn:hover {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.favorite-btn.active {
+  color: #f59e0b;
+}
+
+.favorite-btn.active:hover {
+  background: #fef3c7;
 }
 
 .function-description {

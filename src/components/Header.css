@@ -83,6 +83,33 @@
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
 }
 
+.favorites-btn {
+  --category-color: #f59e0b;
+}
+
+.favorites-btn.active {
+  color: #f59e0b;
+}
+
+.favorites-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: #f59e0b;
+  color: white;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.favorites-btn.active .favorites-count {
+  background: #f59e0b;
+  color: white;
+}
+
 @media (max-width: 768px) {
   .header-title h1 {
     font-size: 24px;
