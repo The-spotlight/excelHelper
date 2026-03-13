@@ -1,15 +1,34 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import FunctionList from './components/FunctionList';
 import FunctionDetail from './components/FunctionDetail';
+import HistoryPanel from './components/HistoryPanel';
 import { excelFunctions } from './data/functions';
-import { ExcelFunction } from './types';
+import { ExcelFunction, HistoryItem } from './types';
+import { getHistory, addToHistory, removeFromHistory, clearHistory } from './utils/historyUtils';
 import './App.css';
 
 function App() {
   const [selectedFunction, setSelectedFunction] = useState<ExcelFunction | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
+  useEffect(() => {
+    setHistory(getHistory());
+  }, []);
+
+  useEffect(() => {
+    if (selectedFunction) {
+      const newHistory = addToHistory({
+        functionId: selectedFunction.id,
+        functionName: selectedFunction.name,
+        category: selectedFunction.category
+      });
+      setHistory(newHistory);
+    }
+  }, [selectedFunction]);
 
   const filteredFunctions = excelFunctions.filter(func => {
     const matchesSearch = func.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -18,6 +37,23 @@ function App() {
     return matchesSearch && matchesCategory;
   });
 
+  const handleSelectFromHistory = (functionId: string) => {
+    const func = excelFunctions.find(f => f.id === functionId);
+    if (func) {
+      setSelectedFunction(func);
+    }
+  };
+
+  const handleRemoveHistoryItem = (functionId: string) => {
+    const newHistory = removeFromHistory(functionId);
+    setHistory(newHistory);
+  };
+
+  const handleClearHistory = () => {
+    clearHistory();
+    setHistory([]);
+  };
+
   return (
     <div className="app">
       <Header 
@@ -25,6 +61,7 @@ function App() {
         onSearchChange={setSearchQuery}
         selectedCategory={selectedCategory}
         onCategoryChange={setSelectedCategory}
+        onOpenHistory={() => setIsHistoryOpen(true)}
       />
       <main className="main-content">
         <div className="content-wrapper">
@@ -39,6 +76,14 @@ function App() {
           />
         </div>
       </main>
+      <HistoryPanel
+        history={history}
+        isOpen={isHistoryOpen}
+        onClose={() => setIsHistoryOpen(false)}
+        onSelectFunction={handleSelectFromHistory}
+        onRemoveItem={handleRemoveHistoryItem}
+        onClearAll={handleClearHistory}
+      />
     </div>
   );
 }

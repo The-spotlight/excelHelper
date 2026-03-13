@@ -29,3 +29,10 @@ export interface FunctionCategory {
   icon: string;
   color: string;
 }
+
+export interface HistoryItem {
+  functionId: string;
+  functionName: string;
+  category: string;
+  viewedAt: number;
+}

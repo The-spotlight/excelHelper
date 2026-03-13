@@ -11,6 +11,12 @@
   padding: 0 20px;
 }
 
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
 .header-title h1 {
   font-size: 32px;
   font-weight: 700;
@@ -20,6 +26,24 @@
 .header-title p {
   font-size: 16px;
   opacity: 0.9;
+}
+
+.history-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.history-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
 }
 
 .header-search {
