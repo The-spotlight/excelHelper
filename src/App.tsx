@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Header from './components/Header';
 import FunctionList from './components/FunctionList';
 import FunctionDetail from './components/FunctionDetail';
 import { excelFunctions } from './data/functions';
 import { ExcelFunction } from './types';
+import { addToHistory } from './utils/historyStorage';
 import './App.css';
 
 function App() {
@@ -18,6 +19,19 @@ function App() {
     return matchesSearch && matchesCategory;
   });
 
+  const handleSelectFunction = useCallback((func: ExcelFunction) => {
+    setSelectedFunction(func);
+    addToHistory(func);
+  }, []);
+
+  const handleSelectFunctionById = useCallback((functionId: string) => {
+    const func = excelFunctions.find(f => f.id === functionId);
+    if (func) {
+      setSelectedFunction(func);
+      addToHistory(func);
+    }
+  }, []);
+
   return (
     <div className="app">
       <Header 
@@ -25,13 +39,14 @@ function App() {
         onSearchChange={setSearchQuery}
         selectedCategory={selectedCategory}
         onCategoryChange={setSelectedCategory}
+        onSelectFunction={handleSelectFunctionById}
       />
       <main className="main-content">
         <div className="content-wrapper">
           <FunctionList
             functions={filteredFunctions}
             selectedFunction={selectedFunction}
-            onSelectFunction={setSelectedFunction}
+            onSelectFunction={handleSelectFunction}
           />
           <FunctionDetail
             function={selectedFunction}
