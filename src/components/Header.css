@@ -22,8 +22,15 @@
   opacity: 0.9;
 }
 
-.header-search {
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin: 24px 0;
+}
+
+.header-search {
+  flex: 1;
 }
 
 .search-box {
