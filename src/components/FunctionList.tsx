@@ -1,4 +1,6 @@
-import { ExcelFunction } from '../types';
+import { useState, useEffect } from 'react';
+import { ExcelFunction, LearningStatus } from '../types';
+import { getFunctionLearningData, LEARNING_DATA_UPDATED_EVENT } from '../utils/learningStorage';
 import './FunctionList.css';
 
 interface FunctionListProps {
@@ -36,11 +38,48 @@ export default function FunctionList({ functions, selectedFunction, onSelectFunc
                 <span className="function-examples-count">
                   {func.examples.length} 个示例
                 </span>
+                <LearningStatusBadge functionId={func.id} />
               </div>
             </div>
           ))
         )}
       </div>
     </div>
+  );
+}
+
+interface LearningStatusBadgeProps {
+  functionId: string;
+}
+
+function LearningStatusBadge({ functionId }: LearningStatusBadgeProps) {
+  const [learningData, setLearningData] = useState(() => getFunctionLearningData(functionId));
+
+  useEffect(() => {
+    const handleDataUpdate = () => {
+      setLearningData(getFunctionLearningData(functionId));
+    };
+
+    window.addEventListener(LEARNING_DATA_UPDATED_EVENT, handleDataUpdate);
+    return () => window.removeEventListener(LEARNING_DATA_UPDATED_EVENT, handleDataUpdate);
+  }, [functionId]);
+  
+  const getStatusInfo = (status: LearningStatus) => {
+    switch (status) {
+      case 'in_progress':
+        return { label: '学习中', className: 'status-in-progress' };
+      case 'mastered':
+        return { label: '已掌握', className: 'status-mastered' };
+      default:
+        return { label: '未学习', className: 'status-not-started' };
+    }
+  };
+
+  const { label, className } = getStatusInfo(learningData.status);
+
+  return (
+    <span className={`learning-status ${className}`}>
+      {label}
+    </span>
   );
 }
