@@ -63,6 +63,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+  gap: 8px;
 }
 
 .function-name {
@@ -71,12 +72,48 @@
   color: var(--primary);
 }
 
+.function-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.status-badge:hover {
+  transform: scale(1.05);
+}
+
+.status-icon {
+  font-size: 10px;
+}
+
+.status-text {
+  font-weight: 500;
+}
+
 .function-category {
   font-size: 12px;
   color: var(--text-light);
   background: var(--bg);
   padding: 2px 8px;
   border-radius: 4px;
+}
+
+.function-notes-indicator {
+  font-size: 12px;
 }
 
 .function-description {
