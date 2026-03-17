@@ -1,16 +1,67 @@
-import { X, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
-import { ExcelFunction } from '../types';
+import { X, Copy, Check, BookOpen, CheckCircle, Circle, Edit3, Trash2 } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ExcelFunction, LearningStatus } from '../types';
 import InteractiveDemo from './InteractiveDemo';
+import { learningManager } from '../utils/learningProgress';
 import './FunctionDetail.css';
 
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
+  onProgressUpdate?: () => void;
 }
 
-export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose, onProgressUpdate }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [status, setStatus] = useState<LearningStatus>('not-started');
+  const [notes, setNotes] = useState('');
+  const [isEditingNotes, setIsEditingNotes] = useState(false);
+  const [editedNotes, setEditedNotes] = useState('');
+
+  useEffect(() => {
+    if (func) {
+      const progress = learningManager.getProgress(func.id);
+      setStatus(progress.status);
+      setNotes(progress.notes);
+      setEditedNotes(progress.notes);
+    }
+  }, [func]);
+
+  const copyToClipboard = (text: string, index: number) => {
+    navigator.clipboard.writeText(text);
+    setCopiedIndex(index);
+    setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  const handleStatusChange = (newStatus: LearningStatus) => {
+    if (!func) return;
+    learningManager.updateStatus(func.id, newStatus);
+    setStatus(newStatus);
+    onProgressUpdate?.();
+  };
+
+  const handleSaveNotes = () => {
+    if (!func) return;
+    learningManager.updateNotes(func.id, editedNotes);
+    setNotes(editedNotes);
+    setIsEditingNotes(false);
+    onProgressUpdate?.();
+  };
+
+  const handleCancelEditNotes = () => {
+    setEditedNotes(notes);
+    setIsEditingNotes(false);
+  };
+
+  const handleDeleteNotes = () => {
+    if (!func) return;
+    if (confirm('确定要删除这条笔记吗？')) {
+      learningManager.updateNotes(func.id, '');
+      setNotes('');
+      setEditedNotes('');
+      onProgressUpdate?.();
+    }
+  };
 
   if (!func) {
     return (
@@ -23,12 +74,6 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
     );
   }
 
-  const copyToClipboard = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
-    setCopiedIndex(index);
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
   return (
     <div className="function-detail">
       <div className="detail-header">
@@ -39,6 +84,36 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
         <button className="close-btn" onClick={onClose}>
           <X size={20} />
         </button>
+      </div>
+
+      <div className="learning-status-section">
+        <h3>📚 学习状态</h3>
+        <div className="status-buttons">
+          <button
+            className={`status-btn ${status === 'not-started' ? 'active' : ''}`}
+            onClick={() => handleStatusChange('not-started')}
+            style={{ '--status-color': '#9ca3af' } as React.CSSProperties}
+          >
+            <Circle size={16} />
+            <span>未学习</span>
+          </button>
+          <button
+            className={`status-btn ${status === 'learning' ? 'active' : ''}`}
+            onClick={() => handleStatusChange('learning')}
+            style={{ '--status-color': '#f59e0b' } as React.CSSProperties}
+          >
+            <BookOpen size={16} />
+            <span>学习中</span>
+          </button>
+          <button
+            className={`status-btn ${status === 'mastered' ? 'active' : ''}`}
+            onClick={() => handleStatusChange('mastered')}
+            style={{ '--status-color': '#10b981' } as React.CSSProperties}
+          >
+            <CheckCircle size={16} />
+            <span>已掌握</span>
+          </button>
+        </div>
       </div>
 
       <div className="detail-section">
@@ -115,6 +190,61 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
           </ul>
         </div>
       )}
+
+      <div className="detail-section notes-section">
+        <div className="notes-header">
+          <h2>📝 学习笔记</h2>
+          {!isEditingNotes && (
+            <div className="notes-actions">
+              {notes && (
+                <button
+                  className="notes-action-btn delete"
+                  onClick={handleDeleteNotes}
+                  title="删除笔记"
+                >
+                  <Trash2 size={14} />
+                </button>
+              )}
+              <button
+                className="notes-action-btn"
+                onClick={() => setIsEditingNotes(true)}
+                title={notes ? '编辑笔记' : '添加笔记'}
+              >
+                <Edit3 size={14} />
+                <span>{notes ? '编辑' : '添加'}</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {isEditingNotes ? (
+          <div className="notes-editor">
+            <textarea
+              value={editedNotes}
+              onChange={(e) => setEditedNotes(e.target.value)}
+              placeholder="记录你的学习心得、使用技巧、常见错误..."
+              rows={4}
+              autoFocus
+            />
+            <div className="notes-editor-actions">
+              <button className="btn-secondary" onClick={handleCancelEditNotes}>
+                取消
+              </button>
+              <button className="btn-primary" onClick={handleSaveNotes}>
+                保存
+              </button>
+            </div>
+          </div>
+        ) : notes ? (
+          <div className="notes-content">
+            <p>{notes}</p>
+          </div>
+        ) : (
+          <div className="notes-empty">
+            <p>还没有笔记，点击右上角添加笔记</p>
+          </div>
+        )}
+      </div>
 
       <InteractiveDemo func={func} />
     </div>

@@ -24,7 +24,7 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
     setError('');
     try {
       switch (func.id) {
-        case 'sum':
+        case 'sum': {
           const sumValues = Object.values(inputs)
             .filter(v => v)
             .map(v => parseFloat(v) || 0);
@@ -34,8 +34,9 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
           }
           setResult(sumValues.reduce((a, b) => a + b, 0).toString());
           break;
-        
-        case 'average':
+        }
+
+        case 'average': {
           const avgValues = Object.values(inputs)
             .filter(v => v)
             .map(v => parseFloat(v) || 0);
@@ -46,8 +47,9 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
           const avg = avgValues.reduce((a, b) => a + b, 0) / avgValues.length;
           setResult(avg.toFixed(2));
           break;
-        
-        case 'max':
+        }
+
+        case 'max': {
           const maxValues = Object.values(inputs)
             .filter(v => v)
             .map(v => parseFloat(v) || 0);
@@ -57,8 +59,9 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
           }
           setResult(Math.max(...maxValues).toString());
           break;
-        
-        case 'min':
+        }
+
+        case 'min': {
           const minValues = Object.values(inputs)
             .filter(v => v)
             .map(v => parseFloat(v) || 0);
@@ -68,8 +71,9 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
           }
           setResult(Math.min(...minValues).toString());
           break;
-        
-        case 'if':
+        }
+
+        case 'if': {
           const condition = inputs.condition || '';
           const trueValue = inputs.trueValue || '';
           const falseValue = inputs.falseValue || '';
@@ -85,7 +89,8 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
             setResult(condition ? trueValue : falseValue);
           }
           break;
-        
+        }
+
         default:
           setResult('该函数的交互演示功能正在开发中...');
       }
@@ -121,7 +126,7 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
         </div>
       );
     }
-    
+
     if (func.id === 'if') {
       return (
         <div className="demo-inputs">
@@ -167,9 +172,9 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
         <h2>🎮 交互式演示</h2>
         <p>输入参数值，实时查看函数计算结果</p>
       </div>
-      
+
       {renderInputs()}
-      
+
       {(func.id === 'sum' || func.id === 'average' || func.id === 'max' || func.id === 'if' || func.id === 'min') && (
         <>
           <div className="demo-actions">
@@ -182,13 +187,13 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
               重置
             </button>
           </div>
-          
+
           {error && (
             <div className="demo-error">
               ⚠️ {error}
             </div>
           )}
-          
+
           {result && !error && (
             <div className="demo-result">
               <div className="result-label">计算结果：</div>
