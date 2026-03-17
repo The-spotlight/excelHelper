@@ -29,3 +29,45 @@ export interface FunctionCategory {
   icon: string;
   color: string;
 }
+
+export type LearningStatus = 'unlearned' | 'learning' | 'mastered';
+
+export interface LearningNote {
+  id: string;
+  functionId: string;
+  content: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface FunctionProgress {
+  functionId: string;
+  status: LearningStatus;
+  notes: LearningNote[];
+  lastUpdated: number;
+}
+
+export interface LearningData {
+  version: string;
+  exportedAt: number;
+  progress: Record<string, FunctionProgress>;
+}
+
+export interface CategoryProgress {
+  categoryId: string;
+  categoryName: string;
+  total: number;
+  learned: number;
+  learning: number;
+  unlearned: number;
+  percentage: number;
+}
+
+export interface OverallProgress {
+  total: number;
+  mastered: number;
+  learning: number;
+  unlearned: number;
+  percentage: number;
+  categoryProgress: CategoryProgress[];
+}
