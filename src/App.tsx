@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Header from './components/Header';
 import FunctionList from './components/FunctionList';
 import FunctionDetail from './components/FunctionDetail';
+import ProgressPanel from './components/ProgressPanel';
 import { excelFunctions } from './data/functions';
 import { ExcelFunction } from './types';
 import './App.css';
@@ -27,6 +28,7 @@ function App() {
         onCategoryChange={setSelectedCategory}
       />
       <main className="main-content">
+        <ProgressPanel onSelectFunction={setSelectedFunction} />
         <div className="content-wrapper">
           <FunctionList
             functions={filteredFunctions}

@@ -29,3 +29,15 @@ export interface FunctionCategory {
   icon: string;
   color: string;
 }
+
+export type LearningStatus = 'not_started' | 'in_progress' | 'mastered';
+
+export interface FunctionLearningData {
+  status: LearningStatus;
+  notes: string;
+  lastUpdated: number;
+}
+
+export interface LearningProgressData {
+  [functionId: string]: FunctionLearningData;
+}
