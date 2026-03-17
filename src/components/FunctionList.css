@@ -61,14 +61,44 @@
 .function-item-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   margin-bottom: 8px;
+  gap: 8px;
 }
 
 .function-name {
   font-size: 18px;
   font-weight: 600;
   color: var(--primary);
+}
+
+.function-item-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.status-unlearned {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status-learning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status-mastered {
+  background: #d1fae5;
+  color: #059669;
 }
 
 .function-category {

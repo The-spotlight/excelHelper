@@ -1,15 +1,37 @@
 import { X, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
-import { ExcelFunction } from '../types';
+import { ExcelFunction, LearningStatus, LearningNote } from '../types';
 import InteractiveDemo from './InteractiveDemo';
+import LearningNotes from './LearningNotes';
 import './FunctionDetail.css';
 
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
+  getStatus: (functionId: string) => LearningStatus;
+  setStatus: (functionId: string, status: LearningStatus) => void;
+  getNotes: (functionId: string) => LearningNote[];
+  addNote: (functionId: string, content: string) => void;
+  updateNote: (functionId: string, noteId: string, content: string) => void;
+  deleteNote: (functionId: string, noteId: string) => void;
 }
 
-export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
+const statusOptions: { value: LearningStatus; label: string }[] = [
+  { value: 'unlearned', label: '未学习' },
+  { value: 'learning', label: '学习中' },
+  { value: 'mastered', label: '已掌握' }
+];
+
+export default function FunctionDetail({ 
+  function: func, 
+  onClose,
+  getStatus,
+  setStatus,
+  getNotes,
+  addNote,
+  updateNote,
+  deleteNote
+}: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   if (!func) {
@@ -22,6 +44,9 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
       </div>
     );
   }
+
+  const currentStatus = getStatus(func.id);
+  const notes = getNotes(func.id);
 
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -39,6 +64,21 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
         <button className="close-btn" onClick={onClose}>
           <X size={20} />
         </button>
+      </div>
+
+      <div className="learning-status-section">
+        <label>学习状态：</label>
+        <div className="status-buttons">
+          {statusOptions.map(option => (
+            <button
+              key={option.value}
+              className={`status-btn ${currentStatus === option.value ? 'active' : ''} status-btn-${option.value}`}
+              onClick={() => setStatus(func.id, option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="detail-section">
@@ -117,6 +157,14 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
       )}
 
       <InteractiveDemo func={func} />
+
+      <LearningNotes
+        functionId={func.id}
+        notes={notes}
+        onAddNote={addNote}
+        onUpdateNote={updateNote}
+        onDeleteNote={deleteNote}
+      />
     </div>
   );
 }
