@@ -86,6 +86,120 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
           }
           break;
         
+        case 'vlookup':
+          const lookupValue = inputs.lookupValue || '';
+          const tableData = inputs.tableData || '';
+          const colIndex = parseInt(inputs.colIndex) || 1;
+          const exactMatch = inputs.exactMatch === 'true';
+          
+          if (!lookupValue || !tableData) {
+            setError('请填写查找值和表格数据');
+            return;
+          }
+          
+          // 解析表格数据（格式：值1,结果1;值2,结果2;值3,结果3）
+          const rows = tableData.split(';').map(row => row.split(','));
+          const foundRow = rows.find(row => {
+            if (exactMatch) {
+              return row[0] === lookupValue;
+            } else {
+              // 近似匹配：找到小于等于查找值的最大值
+              return parseFloat(row[0]) <= parseFloat(lookupValue);
+            }
+          });
+          
+          if (foundRow && foundRow[colIndex - 1]) {
+            setResult(foundRow[colIndex - 1]);
+          } else {
+            setResult('#N/A');
+          }
+          break;
+        
+        case 'count':
+          const countValues = Object.values(inputs)
+            .filter(v => v)
+            .map(v => parseFloat(v));
+          const numberCount = countValues.filter(v => !isNaN(v)).length;
+          setResult(numberCount.toString());
+          break;
+        
+        case 'countif':
+          const countRange = inputs.countRange || '';
+          const countCriteria = inputs.countCriteria || '';
+          
+          if (!countRange || !countCriteria) {
+            setError('请填写范围和条件');
+            return;
+          }
+          
+          const rangeItems = countRange.split(',').map(item => item.trim());
+          let count = 0;
+          
+          // 简单的条件解析
+          const match = countCriteria.match(/^([><=!]+)?(.*)$/);
+          const operator = match ? match[1] || '=' : '=';
+          const criteriaValue = match ? match[2] : countCriteria;
+          
+          rangeItems.forEach(item => {
+            const itemValue = parseFloat(item);
+            const criteriaNum = parseFloat(criteriaValue);
+            
+            if (!isNaN(itemValue) && !isNaN(criteriaNum)) {
+              // 数字比较
+              switch (operator) {
+                case '>': count += itemValue > criteriaNum ? 1 : 0; break;
+                case '<': count += itemValue < criteriaNum ? 1 : 0; break;
+                case '>=': count += itemValue >= criteriaNum ? 1 : 0; break;
+                case '<=': count += itemValue <= criteriaNum ? 1 : 0; break;
+                case '=': count += itemValue === criteriaNum ? 1 : 0; break;
+                case '!=': count += itemValue !== criteriaNum ? 1 : 0; break;
+                default: count += itemValue === criteriaNum ? 1 : 0;
+              }
+            } else {
+              // 文本比较（支持通配符*）
+              const regex = new RegExp('^' + criteriaValue.replace(/\*/g, '.*') + '$', 'i');
+              if (regex.test(item)) count++;
+            }
+          });
+          
+          setResult(count.toString());
+          break;
+        
+        case 'sumif':
+          const sumRange = inputs.sumRange || '';
+          const sumCriteria = inputs.sumCriteria || '';
+          const sumValuesRange = inputs.sumValuesRange || sumRange;
+          
+          if (!sumRange || !sumCriteria) {
+            setError('请填写范围和条件');
+            return;
+          }
+          
+          const sumRangeItems = sumRange.split(',').map(item => item.trim());
+          const sumValuesItems = sumValuesRange.split(',').map(item => parseFloat(item.trim()));
+          let sumTotal = 0;
+          
+          sumRangeItems.forEach((item, index) => {
+            const itemValue = parseFloat(item);
+            const criteriaNum = parseFloat(sumCriteria);
+            
+            if (!isNaN(itemValue) && !isNaN(criteriaNum) && !isNaN(sumValuesItems[index])) {
+              if (itemValue > criteriaNum) {
+                sumTotal += sumValuesItems[index];
+              }
+            } else if (item === sumCriteria && !isNaN(sumValuesItems[index])) {
+              sumTotal += sumValuesItems[index];
+            }
+          });
+          
+          setResult(sumTotal.toString());
+          break;
+        
+        case 'concatenate':
+          const concatValues = Object.values(inputs).filter(v => v);
+          setResult(concatValues.join(''));
+          break;
+        
         default:
           setResult('该函数的交互演示功能正在开发中...');
       }
@@ -102,7 +216,7 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
 
   // 根据函数类型生成输入框
   const renderInputs = () => {
-    if (func.id === 'sum' || func.id === 'average' || func.id === 'max' || func.id === 'min') {
+    if (func.id === 'sum' || func.id === 'average' || func.id === 'max' || func.id === 'min' || func.id === 'count') {
       return (
         <div className="demo-inputs">
           <label>输入数字（用逗号分隔或分别输入）：</label>
@@ -153,6 +267,120 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
       );
     }
 
+    if (func.id === 'vlookup') {
+      return (
+        <div className="demo-inputs">
+          <label>查找值：</label>
+          <input
+            type="text"
+            placeholder="例如: 苹果"
+            value={inputs.lookupValue || ''}
+            onChange={(e) => setInputs({ ...inputs, lookupValue: e.target.value })}
+            className="demo-input"
+          />
+          <label>表格数据（格式：值1,结果1;值2,结果2）：</label>
+          <input
+            type="text"
+            placeholder="例如: 苹果,10;香蕉,5;橙子,8"
+            value={inputs.tableData || ''}
+            onChange={(e) => setInputs({ ...inputs, tableData: e.target.value })}
+            className="demo-input"
+          />
+          <label>要返回的列号（从1开始）：</label>
+          <input
+            type="number"
+            placeholder="例如: 2"
+            value={inputs.colIndex || ''}
+            onChange={(e) => setInputs({ ...inputs, colIndex: e.target.value })}
+            className="demo-input"
+          />
+          <label>匹配类型：</label>
+          <select
+            value={inputs.exactMatch || 'true'}
+            onChange={(e) => setInputs({ ...inputs, exactMatch: e.target.value })}
+            className="demo-input"
+          >
+            <option value="true">精确匹配</option>
+            <option value="false">近似匹配</option>
+          </select>
+        </div>
+      );
+    }
+
+    if (func.id === 'countif') {
+      return (
+        <div className="demo-inputs">
+          <label>要计数的范围（用逗号分隔）：</label>
+          <input
+            type="text"
+            placeholder="例如: 10,20,30,40,50"
+            value={inputs.countRange || ''}
+            onChange={(e) => setInputs({ ...inputs, countRange: e.target.value })}
+            className="demo-input"
+          />
+          <label>条件（支持比较运算符和通配符*）：</label>
+          <input
+            type="text"
+            placeholder="例如: >25 或 苹果 或 张*"
+            value={inputs.countCriteria || ''}
+            onChange={(e) => setInputs({ ...inputs, countCriteria: e.target.value })}
+            className="demo-input"
+          />
+        </div>
+      );
+    }
+
+    if (func.id === 'sumif') {
+      return (
+        <div className="demo-inputs">
+          <label>要应用条件的范围（用逗号分隔）：</label>
+          <input
+            type="text"
+            placeholder="例如: 10,20,30,40,50"
+            value={inputs.sumRange || ''}
+            onChange={(e) => setInputs({ ...inputs, sumRange: e.target.value })}
+            className="demo-input"
+          />
+          <label>条件：</label>
+          <input
+            type="text"
+            placeholder="例如: >25"
+            value={inputs.sumCriteria || ''}
+            onChange={(e) => setInputs({ ...inputs, sumCriteria: e.target.value })}
+            className="demo-input"
+          />
+          <label>要求和的范围（可选，用逗号分隔）：</label>
+          <input
+            type="text"
+            placeholder="例如: 1,2,3,4,5"
+            value={inputs.sumValuesRange || ''}
+            onChange={(e) => setInputs({ ...inputs, sumValuesRange: e.target.value })}
+            className="demo-input"
+          />
+        </div>
+      );
+    }
+
+    if (func.id === 'concatenate') {
+      return (
+        <div className="demo-inputs">
+          <label>输入要连接的文本：</label>
+          <div className="number-inputs">
+            {[1, 2, 3, 4].map(i => (
+              <input
+                key={i}
+                type="text"
+                placeholder={`文本 ${i}`}
+                value={inputs[`text${i}`] || ''}
+                onChange={(e) => setInputs({ ...inputs, [`text${i}`]: e.target.value })}
+                className="demo-input"
+              />
+            ))}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="demo-placeholder">
         <p>该函数的交互演示功能正在开发中...</p>
@@ -170,7 +398,7 @@ export default function InteractiveDemo({ func }: InteractiveDemoProps) {
       
       {renderInputs()}
       
-      {(func.id === 'sum' || func.id === 'average' || func.id === 'max' || func.id === 'if' || func.id === 'min') && (
+      {(func.id === 'sum' || func.id === 'average' || func.id === 'max' || func.id === 'if' || func.id === 'min' || func.id === 'vlookup' || func.id === 'count' || func.id === 'countif' || func.id === 'sumif' || func.id === 'concatenate') && (
         <>
           <div className="demo-actions">
             <button className="btn btn-primary" onClick={calculateResult}>
