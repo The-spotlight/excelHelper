@@ -4,6 +4,7 @@ export interface ExcelFunction {
   category: string;
   description: string;
   syntax: string;
+  returns: string;
   parameters: Parameter[];
   examples: Example[];
   tips?: string[];
@@ -28,4 +29,8 @@ export interface FunctionCategory {
   name: string;
   icon: string;
   color: string;
+}
+
+export interface TagMap {
+  [functionId: string]: string[];
 }

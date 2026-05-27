@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react';
+import { Heart, Tag, GitCompare } from 'lucide-react';
 import { ExcelFunction } from '../types';
 import './FunctionList.css';
 
@@ -13,6 +13,14 @@ interface FunctionListProps {
   favorites: Set<string>;
   onToggleFavorite: (id: string) => void;
   recentCount: number;
+  tags: Record<string, string[]>;
+  allTags: string[];
+  selectedTags: string[];
+  onTagToggle: (tag: string) => void;
+  compareSelection: string[];
+  onCompareSelect: (id: string) => void;
+  onCompareClick: () => void;
+  compareWarning: string;
 }
 
 const tabs: { key: TabType; label: string }[] = [
@@ -36,6 +44,14 @@ export default function FunctionList({
   favorites,
   onToggleFavorite,
   recentCount,
+  tags,
+  allTags,
+  selectedTags,
+  onTagToggle,
+  compareSelection,
+  onCompareSelect,
+  onCompareClick,
+  compareWarning,
 }: FunctionListProps) {
   const tabCounts: Record<TabType, number> = {
     all: functions.length,
@@ -49,6 +65,22 @@ export default function FunctionList({
         <h2>函数列表</h2>
         <span className="function-count">{functions.length} 个函数</span>
       </div>
+
+      {allTags.length > 0 && (
+        <div className="tag-filters">
+          {allTags.map(tag => (
+            <button
+              key={tag}
+              className={`tag-filter-btn ${selectedTags.includes(tag) ? 'active' : ''}`}
+              onClick={() => onTagToggle(tag)}
+            >
+              <Tag size={12} />
+              <span>{tag}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="tab-bar">
         {tabs.map(tab => (
           <button
@@ -61,6 +93,18 @@ export default function FunctionList({
           </button>
         ))}
       </div>
+
+      {compareSelection.length > 0 && (
+        <div className="compare-actions">
+          <span className="compare-count">已选择 {compareSelection.length} 个函数</span>
+          <button className="compare-btn" onClick={onCompareClick}>
+            <GitCompare size={16} />
+            对比
+          </button>
+          {compareWarning && <span className="compare-hint">{compareWarning}</span>}
+        </div>
+      )}
+
       <div className="function-items">
         {functions.length === 0 ? (
           <div className="empty-state">
@@ -75,6 +119,16 @@ export default function FunctionList({
               onClick={() => onSelectFunction(func)}
             >
               <div className="function-item-header">
+                <label className="compare-checkbox" onClick={(e) => e.stopPropagation()}>
+                  <input
+                    type="checkbox"
+                    checked={compareSelection.includes(func.id)}
+                    onChange={(e) => {
+                      e.stopPropagation();
+                      onCompareSelect(func.id);
+                    }}
+                  />
+                </label>
                 <h3 className="function-name">{func.name}</h3>
                 <span className="function-category">{func.category}</span>
                 <button
@@ -89,6 +143,13 @@ export default function FunctionList({
                 </button>
               </div>
               <p className="function-description">{func.description}</p>
+              {tags[func.id] && tags[func.id].length > 0 && (
+                <div className="function-tags">
+                  {tags[func.id].map(tag => (
+                    <span key={tag} className="function-tag">{tag}</span>
+                  ))}
+                </div>
+              )}
               <div className="function-meta">
                 <span className="function-examples-count">
                   {func.examples.length} 个示例

@@ -11,6 +11,14 @@
   padding: 0 20px;
 }
 
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .header-title h1 {
   font-size: 32px;
   font-weight: 700;
@@ -20,6 +28,34 @@
 .header-title p {
   font-size: 16px;
   opacity: 0.9;
+}
+
+.learning-stats {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.stat-label {
+  opacity: 0.85;
+  font-size: 12px;
 }
 
 .header-search {
@@ -87,17 +123,30 @@
   .header-title h1 {
     font-size: 24px;
   }
-  
+
   .search-box {
     max-width: 100%;
   }
-  
+
   .category-filters {
     overflow-x: auto;
     padding-bottom: 8px;
   }
-  
+
   .category-btn {
     white-space: nowrap;
+  }
+
+  .learning-stats {
+    gap: 8px;
+  }
+
+  .stat-item {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .stat-value {
+    font-size: 14px;
   }
 }

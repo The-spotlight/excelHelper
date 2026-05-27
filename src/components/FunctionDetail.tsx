@@ -1,5 +1,5 @@
-import { X, Copy, Check, Heart } from 'lucide-react';
-import { useState } from 'react';
+import { X, Copy, Check, Heart, Tag } from 'lucide-react';
+import { useState, KeyboardEvent } from 'react';
 import { ExcelFunction } from '../types';
 import InteractiveDemo from './InteractiveDemo';
 import './FunctionDetail.css';
@@ -9,10 +9,14 @@ interface FunctionDetailProps {
   onClose: () => void;
   favorites: Set<string>;
   onToggleFavorite: (id: string) => void;
+  tags: Record<string, string[]>;
+  onAddTag: (funcId: string, tag: string) => void;
+  onRemoveTag: (funcId: string, tag: string) => void;
 }
 
-export default function FunctionDetail({ function: func, onClose, favorites, onToggleFavorite }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose, favorites, onToggleFavorite, tags, onAddTag, onRemoveTag }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [newTag, setNewTag] = useState('');
 
   if (!func) {
     return (
@@ -30,6 +34,15 @@ export default function FunctionDetail({ function: func, onClose, favorites, onT
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
   };
+
+  const handleTagInput = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && newTag.trim()) {
+      onAddTag(func.id, newTag.trim());
+      setNewTag('');
+    }
+  };
+
+  const funcTags = tags[func.id] || [];
 
   return (
     <div className="function-detail">
@@ -131,6 +144,35 @@ export default function FunctionDetail({ function: func, onClose, favorites, onT
       )}
 
       <InteractiveDemo func={func} />
+
+      <div className="detail-section tag-editor">
+        <h2><Tag size={20} /> 自定义标签</h2>
+        <div className="tag-input-wrapper">
+          <input
+            type="text"
+            value={newTag}
+            onChange={(e) => setNewTag(e.target.value)}
+            onKeyPress={handleTagInput}
+            placeholder="输入标签名，按回车添加"
+            className="tag-input"
+          />
+        </div>
+        {funcTags.length > 0 && (
+          <div className="detail-tags">
+            {funcTags.map(tag => (
+              <span key={tag} className="detail-tag">
+                {tag}
+                <button
+                  className="tag-remove-btn"
+                  onClick={() => onRemoveTag(func.id, tag)}
+                >
+                  <X size={14} />
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
