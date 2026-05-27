@@ -1,5 +1,5 @@
-import { X, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
+import { X, Copy, Check, Heart } from 'lucide-react';
+import { useState, useCallback } from 'react';
 import { ExcelFunction } from '../types';
 import InteractiveDemo from './InteractiveDemo';
 import './FunctionDetail.css';
@@ -7,10 +7,21 @@ import './FunctionDetail.css';
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
+  isFavorited: boolean;
+  onToggleFavorite: (id: string) => void;
 }
 
-export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose, isFavorited, onToggleFavorite }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [popping, setPopping] = useState(false);
+
+  const handleFavClick = useCallback(() => {
+    if (!func) return;
+    onToggleFavorite(func.id);
+    setPopping(true);
+    // Remove class after animation so it can re-trigger next click
+    setTimeout(() => setPopping(false), 300);
+  }, [func, onToggleFavorite]);
 
   if (!func) {
     return (
@@ -36,9 +47,19 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
           <h1 className="detail-title">{func.name}</h1>
           <span className="detail-category">{func.category}</span>
         </div>
-        <button className="close-btn" onClick={onClose}>
-          <X size={20} />
-        </button>
+        <div className="detail-header-actions">
+          <button
+            className={`favorite-detail-btn${isFavorited ? ' favorited' : ''}${popping ? ' pop' : ''}`}
+            onClick={handleFavClick}
+            title={isFavorited ? '取消收藏' : '收藏'}
+            data-testid="fav-detail"
+          >
+            <Heart size={20} fill={isFavorited ? 'currentColor' : 'none'} />
+          </button>
+          <button className="close-btn" onClick={onClose}>
+            <X size={20} />
+          </button>
+        </div>
       </div>
 
       <div className="detail-section">
