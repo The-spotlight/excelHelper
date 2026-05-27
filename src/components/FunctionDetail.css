@@ -51,6 +51,39 @@
   font-size: 14px;
 }
 
+.detail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.favorite-detail-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.favorite-detail-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.favorite-detail-btn:active {
+  transform: scale(0.85);
+}
+
+.favorite-detail-btn.is-favorited {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
 .close-btn {
   background: var(--bg);
   border: 1px solid var(--border);
