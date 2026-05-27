@@ -9,10 +9,14 @@ interface FunctionDetailProps {
   onClose: () => void;
   favorites: Set<string>;
   onToggleFavorite: (id: string) => void;
+  tags: string[];
+  onAddTag: (tag: string) => void;
+  onRemoveTag: (tag: string) => void;
 }
 
-export default function FunctionDetail({ function: func, onClose, favorites, onToggleFavorite }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose, favorites, onToggleFavorite, tags, onAddTag, onRemoveTag }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [tagInput, setTagInput] = useState('');
 
   if (!func) {
     return (
@@ -29,6 +33,16 @@ export default function FunctionDetail({ function: func, onClose, favorites, onT
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      const tag = tagInput.trim();
+      if (tag && !tags.includes(tag)) {
+        onAddTag(tag);
+      }
+      setTagInput('');
+    }
   };
 
   return (
@@ -129,6 +143,28 @@ export default function FunctionDetail({ function: func, onClose, favorites, onT
           </ul>
         </div>
       )}
+
+      <div className="detail-section tag-section">
+        <h2>🏷️ 自定义标签</h2>
+        <div className="tag-editor">
+          <div className="tag-list">
+            {tags.map(tag => (
+              <span key={tag} className="tag-chip">
+                {tag}
+                <button className="tag-remove" onClick={() => onRemoveTag(tag)}><X size={12} /></button>
+              </span>
+            ))}
+          </div>
+          <input
+            type="text"
+            className="tag-input"
+            placeholder="输入标签名，回车添加..."
+            value={tagInput}
+            onChange={e => setTagInput(e.target.value)}
+            onKeyDown={handleTagKeyDown}
+          />
+        </div>
+      </div>
 
       <InteractiveDemo func={func} />
     </div>

@@ -56,3 +56,28 @@ export function addToRecent(recent: string[], id: string): string[] {
   if (next.length > 10) next.length = 10;
   return next;
 }
+
+/** Tags: Record<funcId, tagNames[]> */
+export function loadTags(): Record<string, string[]> {
+  const raw = safeGetLS('excel-helper-tags');
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveTags(tags: Record<string, string[]>): void {
+  safeSetLS('excel-helper-tags', JSON.stringify(tags));
+}
+
+/** Viewed functions set */
+export function loadViewed(): Set<string> {
+  return loadSet('excel-helper-viewed');
+}
+
+export function saveViewed(viewed: Set<string>): void {
+  safeSetLS('excel-helper-viewed', JSON.stringify([...viewed]));
+}

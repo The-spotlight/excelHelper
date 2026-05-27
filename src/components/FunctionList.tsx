@@ -1,8 +1,6 @@
 import { Heart } from 'lucide-react';
-import { ExcelFunction } from '../types';
+import { ExcelFunction, TabType } from '../types';
 import './FunctionList.css';
-
-type TabType = 'all' | 'recent' | 'favorites';
 
 interface FunctionListProps {
   functions: ExcelFunction[];
@@ -13,6 +11,9 @@ interface FunctionListProps {
   favorites: Set<string>;
   onToggleFavorite: (id: string) => void;
   recentCount: number;
+  compareIds: Set<string>;
+  onToggleCompare: (id: string) => void;
+  tags: Record<string, string[]>;
 }
 
 const tabs: { key: TabType; label: string }[] = [
@@ -36,6 +37,9 @@ export default function FunctionList({
   favorites,
   onToggleFavorite,
   recentCount,
+  compareIds,
+  onToggleCompare,
+  tags,
 }: FunctionListProps) {
   const tabCounts: Record<TabType, number> = {
     all: functions.length,
@@ -68,34 +72,52 @@ export default function FunctionList({
             <p className="empty-hint">{emptyMessages[activeTab].hint}</p>
           </div>
         ) : (
-          functions.map(func => (
-            <div
-              key={func.id}
-              className={`function-item ${selectedFunction?.id === func.id ? 'active' : ''}`}
-              onClick={() => onSelectFunction(func)}
-            >
-              <div className="function-item-header">
-                <h3 className="function-name">{func.name}</h3>
-                <span className="function-category">{func.category}</span>
-                <button
-                  className="favorite-btn"
-                  onClick={(e) => { e.stopPropagation(); onToggleFavorite(func.id); }}
-                  title={favorites.has(func.id) ? '取消收藏' : '添加收藏'}
-                >
-                  <Heart
-                    size={18}
-                    fill={favorites.has(func.id) ? 'currentColor' : 'none'}
+          functions.map(func => {
+            const funcTags = tags[func.id] || [];
+            return (
+              <div
+                key={func.id}
+                className={`function-item ${selectedFunction?.id === func.id ? 'active' : ''}`}
+                onClick={() => onSelectFunction(func)}
+              >
+                <div className="function-item-header">
+                  <input
+                    type="checkbox"
+                    className="compare-checkbox"
+                    checked={compareIds.has(func.id)}
+                    onChange={() => onToggleCompare(func.id)}
+                    onClick={e => e.stopPropagation()}
+                    title="选择对比"
                   />
-                </button>
+                  <h3 className="function-name">{func.name}</h3>
+                  <span className="function-category">{func.category}</span>
+                  <button
+                    className="favorite-btn"
+                    onClick={(e) => { e.stopPropagation(); onToggleFavorite(func.id); }}
+                    title={favorites.has(func.id) ? '取消收藏' : '添加收藏'}
+                  >
+                    <Heart
+                      size={18}
+                      fill={favorites.has(func.id) ? 'currentColor' : 'none'}
+                    />
+                  </button>
+                </div>
+                <p className="function-description">{func.description}</p>
+                <div className="function-meta">
+                  <span className="function-examples-count">
+                    {func.examples.length} 个示例
+                  </span>
+                  {funcTags.length > 0 && (
+                    <div className="function-tags">
+                      {funcTags.map(tag => (
+                        <span key={tag} className="function-tag">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-              <p className="function-description">{func.description}</p>
-              <div className="function-meta">
-                <span className="function-examples-count">
-                  {func.examples.length} 个示例
-                </span>
-              </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>

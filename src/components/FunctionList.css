@@ -190,3 +190,26 @@
   font-size: 14px;
   opacity: 0.7;
 }
+
+.compare-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.function-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.function-tag {
+  font-size: 11px;
+  padding: 1px 8px;
+  background: #ede9fe;
+  color: #6d28d9;
+  border-radius: 10px;
+  white-space: nowrap;
+}
