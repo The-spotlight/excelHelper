@@ -35,6 +35,37 @@
   border-bottom: 2px solid var(--border);
 }
 
+.detail-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.favorite-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.favorite-btn:hover {
+  color: var(--danger);
+  background: #fee2e2;
+  border-color: var(--danger);
+}
+
+.favorite-btn:active {
+  color: var(--danger);
+  background: #fecaca;
+  border-color: var(--danger);
+  transform: scale(0.9);
+}
+
 .detail-title {
   font-size: 32px;
   font-weight: 700;
