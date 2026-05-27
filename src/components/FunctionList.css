@@ -17,6 +17,48 @@
   border-bottom: 2px solid var(--border);
 }
 
+.function-list-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compare-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.compare-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.compare-hint {
+  display: inline-block;
+  padding: 5px 12px;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  animation: hint-fade-in 0.2s ease;
+}
+
+@keyframes hint-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .tab-bar {
   display: flex;
   gap: 8px;
@@ -107,7 +149,6 @@
   transition: all 0.2s;
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-shrink: 0;
   margin-left: auto;
 }
@@ -141,6 +182,55 @@
   margin-bottom: 8px;
 }
 
+/* Compare checkbox */
+.compare-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.compare-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.compare-checkbox:hover .checkbox-custom {
+  border-color: var(--primary);
+}
+
+.compare-checkbox input:checked + .checkbox-custom {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.compare-checkbox input:checked + .checkbox-custom::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+.compare-checkbox input:disabled + .checkbox-custom {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .function-name {
   font-size: 18px;
   font-weight: 600;
@@ -161,6 +251,24 @@
   color: var(--text);
   line-height: 1.5;
   margin-bottom: 8px;
+}
+
+.function-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.function-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #ede9fe;
+  color: #6d28d9;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .function-meta {

@@ -56,3 +56,15 @@ export function addToRecent(recent: string[], id: string): string[] {
   if (next.length > 10) next.length = 10;
   return next;
 }
+
+/** Load a Record<string, string[]> from localStorage (used for tags) */
+export function loadRecord(key: string): Record<string, string[]> {
+  const raw = safeGetLS(key);
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}

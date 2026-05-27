@@ -82,6 +82,43 @@
   font-size: 14px;
 }
 
+/* Tags in detail header */
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.detail-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: #ede9fe;
+  color: #6d28d9;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.detail-tag .tag-remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #6d28d9;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.detail-tag .tag-remove-btn:hover {
+  opacity: 1;
+}
+
 .close-btn {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -299,11 +336,86 @@
   margin-right: 4px;
 }
 
+/* Tag editor section */
+.tag-section {
+  border-top: 2px solid var(--border);
+  padding-top: 24px;
+}
+
+.tag-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: #ede9fe;
+  color: #6d28d9;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tag-item .tag-remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #6d28d9;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.5;
+  transition: all 0.2s;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.tag-item .tag-remove-btn:hover {
+  opacity: 1;
+  background: rgba(109, 40, 217, 0.15);
+}
+
+.tag-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tag-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.tag-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.tag-input::placeholder {
+  color: var(--text-light);
+}
+
 @media (max-width: 768px) {
   .detail-title {
     font-size: 24px;
   }
-  
+
   .syntax-code {
     font-size: 14px;
   }

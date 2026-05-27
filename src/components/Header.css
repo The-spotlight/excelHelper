@@ -11,6 +11,12 @@
   padding: 0 20px;
 }
 
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
 .header-title h1 {
   font-size: 32px;
   font-weight: 700;
@@ -20,6 +26,48 @@
 .header-title p {
   font-size: 16px;
   opacity: 0.9;
+}
+
+.learning-stats {
+  display: flex;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 14px 24px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.progress-bar {
+  width: 64px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: 2px;
+  transition: width 0.3s ease;
 }
 
 .header-search {
@@ -47,6 +95,43 @@
 
 .search-input::placeholder {
   color: var(--text-light);
+}
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.tag-filter-label {
+  font-size: 14px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.tag-filter-btn {
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tag-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tag-filter-btn.active {
+  background: white;
+  color: #667eea;
+  border-color: white;
+  font-weight: 500;
 }
 
 .category-filters {
@@ -84,19 +169,37 @@
 }
 
 @media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    gap: 16px;
+  }
+
   .header-title h1 {
     font-size: 24px;
   }
-  
+
   .search-box {
     max-width: 100%;
   }
-  
+
+  .learning-stats {
+    align-self: flex-start;
+  }
+
+  .tag-filters {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .tag-filter-btn {
+    white-space: nowrap;
+  }
+
   .category-filters {
     overflow-x: auto;
     padding-bottom: 8px;
   }
-  
+
   .category-btn {
     white-space: nowrap;
   }

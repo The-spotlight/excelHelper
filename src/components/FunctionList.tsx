@@ -1,4 +1,4 @@
-import { Heart } from 'lucide-react';
+import { Heart, GitCompare } from 'lucide-react';
 import { ExcelFunction } from '../types';
 import './FunctionList.css';
 
@@ -13,6 +13,11 @@ interface FunctionListProps {
   favorites: Set<string>;
   onToggleFavorite: (id: string) => void;
   recentCount: number;
+  compareIds: Set<string>;
+  onToggleCompare: (id: string) => void;
+  onOpenCompare: () => void;
+  compareHint: string;
+  tags: Record<string, string[]>;
 }
 
 const tabs: { key: TabType; label: string }[] = [
@@ -36,6 +41,11 @@ export default function FunctionList({
   favorites,
   onToggleFavorite,
   recentCount,
+  compareIds,
+  onToggleCompare,
+  onOpenCompare,
+  compareHint,
+  tags,
 }: FunctionListProps) {
   const tabCounts: Record<TabType, number> = {
     all: functions.length,
@@ -47,7 +57,16 @@ export default function FunctionList({
     <div className="function-list">
       <div className="function-list-header">
         <h2>函数列表</h2>
-        <span className="function-count">{functions.length} 个函数</span>
+        <div className="function-list-header-right">
+          {compareIds.size > 0 && (
+            <button className="compare-btn" onClick={onOpenCompare} title="对比选中的函数">
+              <GitCompare size={16} />
+              对比({compareIds.size})
+            </button>
+          )}
+          {compareHint && <span className="compare-hint">{compareHint}</span>}
+          <span className="function-count">{functions.length} 个函数</span>
+        </div>
       </div>
       <div className="tab-bar">
         {tabs.map(tab => (
@@ -68,34 +87,56 @@ export default function FunctionList({
             <p className="empty-hint">{emptyMessages[activeTab].hint}</p>
           </div>
         ) : (
-          functions.map(func => (
-            <div
-              key={func.id}
-              className={`function-item ${selectedFunction?.id === func.id ? 'active' : ''}`}
-              onClick={() => onSelectFunction(func)}
-            >
-              <div className="function-item-header">
-                <h3 className="function-name">{func.name}</h3>
-                <span className="function-category">{func.category}</span>
-                <button
-                  className="favorite-btn"
-                  onClick={(e) => { e.stopPropagation(); onToggleFavorite(func.id); }}
-                  title={favorites.has(func.id) ? '取消收藏' : '添加收藏'}
-                >
-                  <Heart
-                    size={18}
-                    fill={favorites.has(func.id) ? 'currentColor' : 'none'}
-                  />
-                </button>
+          functions.map(func => {
+            const funcTags = tags[func.id] || [];
+            return (
+              <div
+                key={func.id}
+                className={`function-item ${selectedFunction?.id === func.id ? 'active' : ''}`}
+                onClick={() => onSelectFunction(func)}
+              >
+                <div className="function-item-header">
+                  <label
+                    className="compare-checkbox"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={compareIds.has(func.id)}
+                      onChange={() => onToggleCompare(func.id)}
+                      disabled={!compareIds.has(func.id) && compareIds.size >= 2}
+                    />
+                    <span className="checkbox-custom"></span>
+                  </label>
+                  <h3 className="function-name">{func.name}</h3>
+                  <span className="function-category">{func.category}</span>
+                  <button
+                    className="favorite-btn"
+                    onClick={(e) => { e.stopPropagation(); onToggleFavorite(func.id); }}
+                    title={favorites.has(func.id) ? '取消收藏' : '添加收藏'}
+                  >
+                    <Heart
+                      size={18}
+                      fill={favorites.has(func.id) ? 'currentColor' : 'none'}
+                    />
+                  </button>
+                </div>
+                <p className="function-description">{func.description}</p>
+                {funcTags.length > 0 && (
+                  <div className="function-tags">
+                    {funcTags.map(tag => (
+                      <span key={tag} className="function-tag">{tag}</span>
+                    ))}
+                  </div>
+                )}
+                <div className="function-meta">
+                  <span className="function-examples-count">
+                    {func.examples.length} 个示例
+                  </span>
+                </div>
               </div>
-              <p className="function-description">{func.description}</p>
-              <div className="function-meta">
-                <span className="function-examples-count">
-                  {func.examples.length} 个示例
-                </span>
-              </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>
