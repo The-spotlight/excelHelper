@@ -3,6 +3,7 @@ import Header from './components/Header';
 import FunctionList from './components/FunctionList';
 import FunctionDetail from './components/FunctionDetail';
 import { excelFunctions } from './data/functions';
+import { useRecentAndFavorites } from './hooks/useRecentAndFavorites';
 import { ExcelFunction } from './types';
 import './App.css';
 
@@ -11,6 +12,14 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
 
+  const {
+    recentFunctions,
+    favoriteFunctions,
+    isFavorite,
+    addRecent,
+    toggleFavorite,
+  } = useRecentAndFavorites(excelFunctions);
+
   const filteredFunctions = excelFunctions.filter(func => {
     const matchesSearch = func.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          func.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -18,9 +27,14 @@ function App() {
     return matchesSearch && matchesCategory;
   });
 
+  const handleSelectFunction = (func: ExcelFunction) => {
+    setSelectedFunction(func);
+    addRecent(func.id);
+  };
+
   return (
     <div className="app">
-      <Header 
+      <Header
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         selectedCategory={selectedCategory}
@@ -31,11 +45,21 @@ function App() {
           <FunctionList
             functions={filteredFunctions}
             selectedFunction={selectedFunction}
-            onSelectFunction={setSelectedFunction}
+            onSelectFunction={handleSelectFunction}
+            recentFunctions={recentFunctions}
+            favoriteFunctions={favoriteFunctions}
+            isFavorite={isFavorite}
+            onToggleFavorite={toggleFavorite}
+            searchQuery={searchQuery}
+            selectedCategory={selectedCategory}
           />
           <FunctionDetail
             function={selectedFunction}
             onClose={() => setSelectedFunction(null)}
+            isFavorite={selectedFunction ? isFavorite(selectedFunction.id) : false}
+            onToggleFavorite={() => {
+              if (selectedFunction) toggleFavorite(selectedFunction.id);
+            }}
           />
         </div>
       </main>

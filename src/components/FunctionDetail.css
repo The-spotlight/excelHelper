@@ -51,6 +51,18 @@
   font-size: 14px;
 }
 
+/* ── Header actions (favorite + close) ── */
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.detail-actions .fav-btn {
+  padding: 8px;
+}
+
 .close-btn {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -67,6 +79,7 @@
   background: var(--border);
 }
 
+/* ── Sections ── */
 .detail-section {
   margin-bottom: 32px;
 }
@@ -272,7 +285,7 @@
   .detail-title {
     font-size: 24px;
   }
-  
+
   .syntax-code {
     font-size: 14px;
   }
