@@ -11,6 +11,14 @@
   padding: 0 20px;
 }
 
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
 .header-title h1 {
   font-size: 32px;
   font-weight: 700;
@@ -47,6 +55,42 @@
 
 .search-input::placeholder {
   color: var(--text-light);
+}
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tag-filters-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.tag-filter-btn {
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tag-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tag-filter-btn.active {
+  background: white;
+  color: #6d28d9;
+  border-color: white;
+  font-weight: 600;
 }
 
 .category-filters {

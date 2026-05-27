@@ -29,3 +29,5 @@ export interface FunctionCategory {
   icon: string;
   color: string;
 }
+
+export type TabType = 'all' | 'recent' | 'favorites';
