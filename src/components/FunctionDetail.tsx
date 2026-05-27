@@ -1,4 +1,4 @@
-import { X, Copy, Check } from 'lucide-react';
+import { X, Copy, Check, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { ExcelFunction } from '../types';
 import InteractiveDemo from './InteractiveDemo';
@@ -7,9 +7,11 @@ import './FunctionDetail.css';
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
+  isFavorited: boolean;
+  onToggleFavorite: () => void;
 }
 
-export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose, isFavorited, onToggleFavorite }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   if (!func) {
@@ -36,9 +38,18 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
           <h1 className="detail-title">{func.name}</h1>
           <span className="detail-category">{func.category}</span>
         </div>
-        <button className="close-btn" onClick={onClose}>
-          <X size={20} />
-        </button>
+        <div className="detail-header-actions">
+          <button
+            className={`favorite-detail-btn ${isFavorited ? 'is-favorited' : ''}`}
+            onClick={onToggleFavorite}
+            title={isFavorited ? '取消收藏' : '收藏'}
+          >
+            <Heart size={20} fill={isFavorited ? 'currentColor' : 'none'} />
+          </button>
+          <button className="close-btn" onClick={onClose}>
+            <X size={20} />
+          </button>
+        </div>
       </div>
 
       <div className="detail-section">
