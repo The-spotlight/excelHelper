@@ -1,16 +1,26 @@
-import { X, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
-import { ExcelFunction } from '../types';
+import { X, Copy, Check, Heart } from 'lucide-react';
+import { useState, KeyboardEvent } from 'react';
+import { ExcelFunction, FunctionTags } from '../types';
 import InteractiveDemo from './InteractiveDemo';
 import './FunctionDetail.css';
 
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
+  favorites: Set<string>;
+  onToggleFavorite: (id: string) => void;
+  functionTags: FunctionTags;
+  onAddTag: (funcId: string, tag: string) => void;
+  onRemoveTag: (funcId: string, tag: string) => void;
+  allTags: string[];
 }
 
-export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
+export default function FunctionDetail({
+  function: func, onClose, favorites, onToggleFavorite,
+  functionTags, onAddTag, onRemoveTag, allTags,
+}: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [tagInput, setTagInput] = useState('');
 
   if (!func) {
     return (
@@ -29,6 +39,19 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
     setTimeout(() => setCopiedIndex(null), 2000);
   };
 
+  const handleTagKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const tag = tagInput.trim();
+      if (tag) {
+        onAddTag(func.id, tag);
+        setTagInput('');
+      }
+    }
+  };
+
+  const currentTags = functionTags[func.id] || [];
+
   return (
     <div className="function-detail">
       <div className="detail-header">
@@ -36,10 +59,31 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
           <h1 className="detail-title">{func.name}</h1>
           <span className="detail-category">{func.category}</span>
         </div>
-        <button className="close-btn" onClick={onClose}>
-          <X size={20} />
-        </button>
+        <div className="detail-actions">
+          <button
+            className="favorite-btn"
+            onClick={() => onToggleFavorite(func.id)}
+            title={favorites.has(func.id) ? '取消收藏' : '添加收藏'}
+          >
+            <Heart
+              size={20}
+              fill={favorites.has(func.id) ? 'currentColor' : 'none'}
+            />
+          </button>
+          <button className="close-btn" onClick={onClose}>
+            <X size={20} />
+          </button>
+        </div>
       </div>
+
+      {/* Tags display in detail */}
+      {currentTags.length > 0 && (
+        <div className="detail-tags">
+          {currentTags.map(tag => (
+            <span key={tag} className="detail-tag-badge">{tag}</span>
+          ))}
+        </div>
+      )}
 
       <div className="detail-section">
         <h2>📖 函数说明</h2>
@@ -117,6 +161,45 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
       )}
 
       <InteractiveDemo func={func} />
+
+      {/* Tag editing section at bottom */}
+      <div className="detail-section tag-edit-section">
+        <h2>🏷️ 自定义标签</h2>
+        <div className="tag-edit-area">
+          <div className="tag-input-row">
+            <input
+              type="text"
+              className="tag-input"
+              placeholder="输入标签名，回车添加..."
+              value={tagInput}
+              onChange={e => setTagInput(e.target.value)}
+              onKeyDown={handleTagKeyDown}
+              list={`tag-suggestions-${func.id}`}
+            />
+            <datalist id={`tag-suggestions-${func.id}`}>
+              {allTags
+                .filter(t => !currentTags.includes(t))
+                .map(t => <option key={t} value={t} />)}
+            </datalist>
+          </div>
+          {currentTags.length > 0 && (
+            <div className="tag-edit-list">
+              {currentTags.map(tag => (
+                <span key={tag} className="tag-edit-item">
+                  {tag}
+                  <button
+                    className="tag-remove-btn"
+                    onClick={() => onRemoveTag(func.id, tag)}
+                    title="删除标签"
+                  >
+                    <X size={12} />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

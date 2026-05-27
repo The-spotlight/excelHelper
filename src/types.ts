@@ -7,6 +7,7 @@ export interface ExcelFunction {
   parameters: Parameter[];
   examples: Example[];
   tips?: string[];
+  returns?: ReturnValue;
 }
 
 export interface Parameter {
@@ -23,9 +24,16 @@ export interface Example {
   explanation: string;
 }
 
+export interface ReturnValue {
+  type: string;
+  description: string;
+}
+
 export interface FunctionCategory {
   id: string;
   name: string;
   icon: string;
   color: string;
 }
+
+export type FunctionTags = Record<string, string[]>;

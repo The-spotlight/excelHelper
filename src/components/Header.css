@@ -11,6 +11,12 @@
   padding: 0 20px;
 }
 
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
 .header-title h1 {
   font-size: 32px;
   font-weight: 700;
@@ -21,6 +27,45 @@
   font-size: 16px;
   opacity: 0.9;
 }
+
+/* ── Learning Stats ── */
+
+.learning-stats {
+  display: flex;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 20px;
+  backdrop-filter: blur(8px);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  font-size: 20px;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* ── Search ── */
 
 .header-search {
   margin: 24px 0;
@@ -48,6 +93,52 @@
 .search-input::placeholder {
   color: var(--text-light);
 }
+
+/* ── Tag Filters ── */
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.filter-label {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-right: 4px;
+}
+
+.tag-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tag-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tag-filter-btn.active {
+  background: white;
+  color: #6d28d9;
+  border-color: white;
+  font-weight: 600;
+}
+
+/* ── Category Filters ── */
 
 .category-filters {
   display: flex;
@@ -84,19 +175,29 @@
 }
 
 @media (max-width: 768px) {
+  .header-top-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .learning-stats {
+    width: 100%;
+    justify-content: space-around;
+  }
+
   .header-title h1 {
     font-size: 24px;
   }
-  
+
   .search-box {
     max-width: 100%;
   }
-  
+
   .category-filters {
     overflow-x: auto;
     padding-bottom: 8px;
   }
-  
+
   .category-btn {
     white-space: nowrap;
   }
