@@ -1,5 +1,5 @@
-import { X, Copy, Check } from 'lucide-react';
-import { useState } from 'react';
+import { X, Copy, Check, Heart } from 'lucide-react';
+import { useState, useRef } from 'react';
 import { ExcelFunction } from '../types';
 import InteractiveDemo from './InteractiveDemo';
 import './FunctionDetail.css';
@@ -7,10 +7,17 @@ import './FunctionDetail.css';
 interface FunctionDetailProps {
   function: ExcelFunction | null;
   onClose: () => void;
+  favorites: Set<string>;
+  onToggleFavorite: (id: string) => void;
+  tags: Record<string, string[]>;
+  onAddTag: (funcId: string, tag: string) => void;
+  onRemoveTag: (funcId: string, tag: string) => void;
 }
 
-export default function FunctionDetail({ function: func, onClose }: FunctionDetailProps) {
+export default function FunctionDetail({ function: func, onClose, favorites, onToggleFavorite, tags, onAddTag, onRemoveTag }: FunctionDetailProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [tagInput, setTagInput] = useState('');
+  const tagInputRef = useRef<HTMLInputElement>(null);
 
   if (!func) {
     return (
@@ -23,10 +30,27 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
     );
   }
 
+  const funcTags = tags[func.id] || [];
+
   const copyToClipboard = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const trimmed = tagInput.trim();
+      if (trimmed && !funcTags.includes(trimmed)) {
+        onAddTag(func.id, trimmed);
+      }
+      setTagInput('');
+    }
+  };
+
+  const handleRemoveTag = (tag: string) => {
+    onRemoveTag(func.id, tag);
   };
 
   return (
@@ -35,10 +59,38 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
         <div>
           <h1 className="detail-title">{func.name}</h1>
           <span className="detail-category">{func.category}</span>
+          {funcTags.length > 0 && (
+            <div className="detail-tags">
+              {funcTags.map(tag => (
+                <span key={tag} className="detail-tag">
+                  {tag}
+                  <button
+                    className="tag-remove-btn"
+                    onClick={() => handleRemoveTag(tag)}
+                    title="删除标签"
+                  >
+                    <X size={10} />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
-        <button className="close-btn" onClick={onClose}>
-          <X size={20} />
-        </button>
+        <div className="detail-actions">
+          <button
+            className="favorite-btn"
+            onClick={() => onToggleFavorite(func.id)}
+            title={favorites.has(func.id) ? '取消收藏' : '添加收藏'}
+          >
+            <Heart
+              size={20}
+              fill={favorites.has(func.id) ? 'currentColor' : 'none'}
+            />
+          </button>
+          <button className="close-btn" onClick={onClose}>
+            <X size={20} />
+          </button>
+        </div>
       </div>
 
       <div className="detail-section">
@@ -117,6 +169,38 @@ export default function FunctionDetail({ function: func, onClose }: FunctionDeta
       )}
 
       <InteractiveDemo func={func} />
+
+      {/* Tag editor */}
+      <div className="detail-section tag-section">
+        <h2>🏷️ 自定义标签</h2>
+        <div className="tag-editor">
+          <div className="tag-list">
+            {funcTags.map(tag => (
+              <span key={tag} className="tag-item">
+                {tag}
+                <button
+                  className="tag-remove-btn"
+                  onClick={() => handleRemoveTag(tag)}
+                  title="删除标签"
+                >
+                  <X size={10} />
+                </button>
+              </span>
+            ))}
+          </div>
+          <div className="tag-input-row">
+            <input
+              ref={tagInputRef}
+              type="text"
+              className="tag-input"
+              placeholder="输入标签名，回车添加"
+              value={tagInput}
+              onChange={(e) => setTagInput(e.target.value)}
+              onKeyDown={handleTagKeyDown}
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
