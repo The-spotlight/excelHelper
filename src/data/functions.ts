@@ -35,7 +35,8 @@ export const excelFunctions: ExcelFunction[] = [
       'SUM函数会自动忽略文本和空单元格',
       '可以使用SUM(A:A)计算整列的总和',
       'SUM函数最多可以包含255个参数'
-    ]
+    ],
+    returns: { type: '数字', description: '返回所有参数的总和' }
   },
   {
     id: 'average',
@@ -65,7 +66,8 @@ export const excelFunctions: ExcelFunction[] = [
       'AVERAGE函数会自动忽略文本和空单元格',
       '如果所有参数都是文本，AVERAGE返回#DIV/0!错误',
       '可以使用AVERAGEIF和AVERAGEIFS进行条件平均'
-    ]
+    ],
+    returns: { type: '数字', description: '返回所有参数的算术平均值' }
   },
   {
     id: 'if',
@@ -102,7 +104,8 @@ export const excelFunctions: ExcelFunction[] = [
       'IF函数可以嵌套最多64层',
       '可以使用AND、OR函数组合多个条件',
       'IFS函数可以替代多个嵌套的IF函数（Excel 2016+）'
-    ]
+    ],
+    returns: { type: '任意类型', description: '根据条件判断结果，返回 value_if_true 或 value_if_false 的值' }
   },
   {
     id: 'vlookup',
@@ -135,7 +138,8 @@ export const excelFunctions: ExcelFunction[] = [
       '如果找不到精确匹配且range_lookup为TRUE，会返回小于查找值的最大值',
       '查找值必须在table_array的第一列',
       'XLOOKUP函数（Excel 365）功能更强大，可以双向查找'
-    ]
+    ],
+    returns: { type: '任意类型', description: '返回查找范围内对应列的值；找不到时返回 #N/A 错误' }
   },
   {
     id: 'count',
@@ -165,7 +169,8 @@ export const excelFunctions: ExcelFunction[] = [
       'COUNT只计算数字，不计算文本',
       '使用COUNTA可以计算所有非空单元格',
       '使用COUNTIF可以进行条件计数'
-    ]
+    ],
+    returns: { type: '数字', description: '返回参数中包含数字的单元格数量' }
   },
   {
     id: 'max',
@@ -195,7 +200,8 @@ export const excelFunctions: ExcelFunction[] = [
       'MAX函数会忽略文本和逻辑值',
       '使用MAXIFS可以进行条件最大值查找（Excel 2016+）',
       'MIN函数用于查找最小值'
-    ]
+    ],
+    returns: { type: '数字', description: '返回所有参数中的最大值' }
   },
   {
     id: 'min',
@@ -225,7 +231,8 @@ export const excelFunctions: ExcelFunction[] = [
       'MIN函数会忽略文本和逻辑值',
       '使用MINIFS可以进行条件最小值查找（Excel 2016+）',
       'MAX函数用于查找最大值'
-    ]
+    ],
+    returns: { type: '数字', description: '返回所有参数中的最小值' }
   },
   {
     id: 'countif',
@@ -261,7 +268,8 @@ export const excelFunctions: ExcelFunction[] = [
       '条件可以使用比较运算符：>, <, >=, <=, <>',
       '可以使用通配符：*（任意字符）和?（单个字符）',
       'COUNTIFS可以进行多条件计数'
-    ]
+    ],
+    returns: { type: '数字', description: '返回满足条件的单元格数量' }
   },
   {
     id: 'sumif',
@@ -292,7 +300,8 @@ export const excelFunctions: ExcelFunction[] = [
       '如果省略sum_range，则对range本身求和',
       '可以使用SUMIFS进行多条件求和',
       '条件支持通配符和比较运算符'
-    ]
+    ],
+    returns: { type: '数字', description: '返回满足条件的单元格之和' }
   },
   {
     id: 'concatenate',
@@ -322,7 +331,8 @@ export const excelFunctions: ExcelFunction[] = [
       '可以使用&运算符代替CONCATENATE函数，更简洁',
       '例如：=A1&" - "&B1 等同于 =CONCATENATE(A1, " - ", B1)',
       'CONCAT函数（Excel 2016+）功能类似，但更灵活'
-    ]
+    ],
+    returns: { type: '文本', description: '返回所有参数连接后的字符串' }
   }
 ];
 
